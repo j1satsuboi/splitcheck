@@ -1,3 +1,4 @@
+
 from sqlalchemy import CheckConstraint, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -28,9 +29,19 @@ class Expense(Base):
         nullable=False,
     )
 
+    paid_by_participant_id: Mapped[int] = mapped_column(
+        ForeignKey("participants.id"),
+        nullable=False,
+    )
+
     receipt = relationship(
         "Receipt",
         back_populates="expenses",
+    )
+
+    paid_by = relationship(
+        "Participant",
+        foreign_keys=[paid_by_participant_id],
     )
 
     shares = relationship(

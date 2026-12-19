@@ -32,6 +32,7 @@ class ParticipantResponse(BaseModel):
 class ExpenseCreate(BaseModel):
     name: str = Field(min_length=1, max_length=150)
     amount_kopecks: int = Field(gt=0)
+    paid_by_participant_id: int = Field(gt=0)
 
 
 class ExpenseResponse(BaseModel):
@@ -41,3 +42,4 @@ class ExpenseResponse(BaseModel):
     receipt_id: int
     name: str
     amount_kopecks: int
+    paid_by_participant_id: int

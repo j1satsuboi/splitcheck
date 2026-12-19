@@ -6,6 +6,8 @@ from app.database import Base, engine
 from app import models
 from app.routers import receipts, participants, expenses
 
+from app.routers import calculations
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -25,6 +27,7 @@ app.add_middleware(
 app.include_router(receipts.router)
 app.include_router(participants.router)
 app.include_router(expenses.router)
+app.include_router(calculations.router)
 
 
 @app.get("/api/health", tags=["Состояние сервера"])
