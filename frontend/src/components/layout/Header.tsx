@@ -8,12 +8,14 @@ export function Header() {
         <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
           <ReceiptText size={19} />
         </div>
+
         <span className="text-lg font-semibold tracking-tight">
-          Раздели чек
+          SplitCheck
         </span>
       </div>
+
       <span className="text-sm text-muted-foreground">
-        Учёт общих расходов
+        Главная
       </span>
     </header>
   );
