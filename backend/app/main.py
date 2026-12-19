@@ -4,10 +4,9 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
 from app import models
-
+from app.routers import receipts, participants, expenses
 
 Base.metadata.create_all(bind=engine)
-
 
 app = FastAPI(
     title="Раздели чек",
@@ -23,8 +22,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(receipts.router)
+app.include_router(participants.router)
+app.include_router(expenses.router)
 
-@app.get("/api/health")
+
+@app.get("/api/health", tags=["Состояние сервера"])
 def health_check():
     return {
         "status": "ok",
